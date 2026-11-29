@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Lista de Clientes</title>
+          {% load bootstrap5 %}
+          {% bootstrap_javascript %}
+</head>
+<body>
+          <main>
+                    <h1>Lista de Clientes</h1>
+                    <table>
+                              <thead>
+                                        <tr>
+                                                  <th scope="col">Usuário</th>
+                                                  <th scope="col">CPF</th>
+                                                  <th scope="col">Nome</th>
+                                                  <th scope="col">Telefone</th>
+                                                  <th scope="col">E-mail</th>
+                                                  <th scope="col">Logradouro</th>
+                                                  <th scope="col">Número</th>
+                                                  <th scope="col">Sexo</th>
+                                        </tr>
+                              </thead>
+                              <tbody>
+                                        {%   for i in clientes  %}
+                                        <tr>
+                                                  <td scope="row">{{i.usuario}}</td>
+                                                  <td scope="row">{{i.cpf}}</td>
+                                                  <td scope="row">{{i.nome}}</td>
+                                                  <td scope="row">{{i.telefone}}</td>
+                                                  <td scope="row">{{i.email}}</td>
+                                                  <td scope="row">{{i.logradouro}}</td>
+                                                  <td scope="row">{{i.numero}}</td>
+                                                  <td scope="row">{{i.sexo}}</td>
+                                        </tr>
+                                        {% endfor %}
+                              </tbody>
+                    </table>
+          </main>
+</body>
+</html>
