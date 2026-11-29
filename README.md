@@ -12,6 +12,7 @@ O **Vitrine Off** é uma aplicação para gerenciamento de uma loja de roupas, d
 - **HTML5:** estruturação das páginas.
 - **CSS3:** estilização e organização da interface.
 - **Pillow:** processamento e armazenamento de imagens dos produtos.
+- **PyMySQL:** biblioteca utilizada na conexão com o banco de dados MySQL.
 
 ## 2. Funcionamento do sistema
 
@@ -78,22 +79,84 @@ Foram definidos cinco modelos:
 
 Os relacionamentos entre os modelos permitem manter a integridade das informações e associar corretamente clientes, vendas e produtos.
 
-## 5. Dados demonstrativos
+## 5. Instalação e execução
 
-O projeto possui um comando personalizado chamado `seed_demo`, responsável por gerar registros demonstrativos no banco de dados.
+Para executar o projeto em um ambiente local, siga as etapas abaixo.
 
-Sua execução cria pelo menos:
+### 5.1 Pré-requisitos
 
-- 10 clientes;
-- 10 produtos;
-- 10 vendas;
-- 10 itens de venda.
+Antes de iniciar, é necessário possuir:
 
-Também são geradas imagens demonstrativas para os produtos, permitindo testar a funcionalidade de cadastro e armazenamento de imagens.
+- Python instalado.
+- MySQL Server instalado e em execução.
+- Git (opcional).
+- Um editor de código, como Visual Studio Code.
 
-Os usuários demonstrativos seguem o padrão `demo_cliente_1` até `demo_cliente_10`, com senha inicial `demo12345`.
+### 5.2 Preparação do ambiente
 
-## 6. Geração de dados demonstrativos (seed_demo)
+Abra o terminal na pasta principal do projeto, onde está localizado o arquivo `manage.py`.
+
+Crie um ambiente virtual:
+
+```bash
+python -m venv venv
+```
+
+Ative o ambiente virtual:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux/macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+Instale as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5.3 Configuração do banco de dados
+
+No MySQL, crie o banco de dados utilizado pela aplicação:
+
+```sql
+CREATE DATABASE vitrineoff;
+```
+
+Configure as credenciais de acesso ao banco de dados de acordo com as variáveis disponíveis no arquivo `.env.example` e com as configurações do projeto em `settings.py`.
+
+Certifique-se de que o usuário configurado possua permissões para acessar e modificar o banco de dados.
+
+### 5.4 Criação das tabelas
+
+Com o banco de dados configurado, execute as migrações do Django:
+
+```bash
+python manage.py migrate
+```
+
+Esse comando cria as tabelas necessárias para o funcionamento do sistema.
+
+### 5.5 Inicialização do servidor
+
+Para iniciar a aplicação, execute:
+
+```bash
+python manage.py runserver
+```
+
+Após a inicialização, acesse o sistema pelo navegador:
+
+`http://127.0.0.1:8000/`
+
+## 6. Dados demonstrativos (seed_demo)
 
 O projeto possui um comando personalizado chamado `seed_demo`, desenvolvido para facilitar a demonstração e os testes das funcionalidades do sistema.
 
@@ -108,10 +171,9 @@ Também são geradas imagens demonstrativas para os produtos, utilizando a bibli
 
 ### Como executar
 
-Com o ambiente virtual ativado, as dependências instaladas e o banco de dados configurado, execute no terminal:
+Com o ambiente virtual ativado, as dependências instaladas e o banco de dados configurado, execute:
 
 ```bash
-python manage.py migrate
 python manage.py seed_demo
 ```
 
@@ -121,15 +183,16 @@ Após a execução, os registros estarão disponíveis no sistema e poderão ser
 
 O comando também cria usuários para os clientes demonstrativos, seguindo o padrão:
 
-- Usuário: `demo_cliente_1` até `demo_cliente_10`
-- Senha: `demo12345`
+- **Usuários:** `demo_cliente_1` até `demo_cliente_10`.
+- **Senha inicial:** `demo12345`.
 
 ### Observações
 
 - A execução do comando é opcional.
 - Os dados também podem ser inseridos manualmente pelos formulários da aplicação.
 - O comando utiliza verificações para evitar a duplicação dos registros demonstrativos em execuções posteriores.
-- As imagens geradas ficam armazenadas localmente na pasta `media/`, que deve ser incluída na entrega do projeto para preservar as imagens dos produtos já cadastrados.
+- As imagens geradas ficam armazenadas localmente na pasta `media/`.
+- A pasta `media/` deve ser incluída na entrega do projeto para preservar as imagens dos produtos já cadastrados.
 
 ## 7. Considerações finais
 
